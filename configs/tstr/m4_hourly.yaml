@@ -1,0 +1,21 @@
+# Update this path to point to your trained TSDiff checkpoint
+ckpt: experiments/tsdiff_baseline/tsdiff_20260105_183125_recent/m4_hourly/forecasting/lightning_logs/version_0/checkpoints/m4_hourly-1st_best_epoch899_crps0.0373.ckpt
+context_length: 312
+dataset: m4_hourly
+device: cuda:0
+diffusion_config: diffusion_small_config
+freq: H
+init_skip: false
+lr: 1.e-3
+prediction_length: 48
+scaling_type: mean
+normalization: mean
+use_features: false
+use_lags: false
+setup: forecasting
+sampler_params:
+  guidance: quantile
+  scale: 2
+real_samples_path: "results/tstr_control_20260111_214915_3/m4_hourly/tstr_log-0/real_samples.npy"
+contexts_path: "results/tstr_control_20260111_214915_3/m4_hourly/tstr_log-0/contexts.pkl"
+

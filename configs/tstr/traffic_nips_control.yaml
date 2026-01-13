@@ -1,0 +1,24 @@
+# Update this path to point to your trained ControlNet-TSDiff checkpoint
+ckpt: experiments/tsdiff_with_control/tsdiff_deepar_20260108_193640_control100_quantiles_[0.1,0.5,0.9]_deepar/traffic_nips/forecasting/lightning_logs/version_0/checkpoints/traffic_nips-4th_best_epoch449_crps0.1184.ckpt
+context_length: 336
+dataset: traffic_nips
+device: cuda:0
+diffusion_config: diffusion_small_config
+freq: H
+init_skip: true
+lr: 1.e-3
+prediction_length: 24
+scaling_type: mean
+normalization: mean
+use_features: false
+use_lags: true
+setup: forecasting
+sampler_params:
+  guidance: quantile
+  scale: 4
+use_control_net: true
+control_net_model_type: deepar
+control_quantiles: [0.1,0.5,0.9]
+control_net_checkpoint_base: /home/shadi-omari/cn-tsdiff/experiments/control_models/deepar_20260107_162457_100epochs
+real_samples_path: ""
+contexts_path: ""

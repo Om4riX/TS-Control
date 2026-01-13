@@ -1,0 +1,21 @@
+# Update this path to point to your trained TSDiff checkpoint
+ckpt: experiments/tsdiff_baseline/tsdiff_20260105_183125_recent/wiki2000_nips/forecasting/lightning_logs/version_0/checkpoints/wiki2000_nips-1st_best_epoch749_crps0.2638.ckpt
+context_length: 360
+dataset: wiki2000_nips
+device: cuda:0
+diffusion_config: diffusion_small_config
+freq: 1D
+init_skip: false
+lr: 1.e-3
+prediction_length: 30
+scaling_type: mean
+normalization: mean
+use_features: false
+use_lags: false
+setup: forecasting
+sampler_params:
+  guidance: quantile
+  scale: 2
+real_samples_path: "results/tstr_control_20260111_214915_3/wiki2000_nips/tstr_log-0/real_samples.npy"
+contexts_path: "results/tstr_control_20260111_214915_3/wiki2000_nips/tstr_log-0/contexts.pkl"
+

@@ -1,0 +1,24 @@
+# Update this path to point to your trained ControlNet-TSDiff checkpoint
+ckpt: experiments/tsdiff_with_control/tsdiff_tft_20260107_175746_control100_quantiles_[0.5]_tft/uber_tlc_hourly/forecasting/lightning_logs/version_0/checkpoints_final/uber_tlc_hourly-1st_best_epoch899_crps0.2016.ckpt
+context_length: 336
+dataset: uber_tlc_hourly
+device: cuda:0
+diffusion_config: diffusion_small_config
+freq: H
+init_skip: false
+lr: 1.e-3
+prediction_length: 24
+scaling_type: mean
+normalization: mean
+use_features: false
+use_lags: true
+setup: forecasting
+sampler_params:
+  guidance: quantile
+  scale: 2
+use_control_net: true
+control_net_model_type: tft
+control_quantiles: [0.5]
+control_net_checkpoint_base: /home/shadi-omari/cn-tsdiff/experiments/control_models/tft_20260107_163042_[0.1,0.5,0.9]_100epochs
+real_samples_path: ""
+contexts_path: ""

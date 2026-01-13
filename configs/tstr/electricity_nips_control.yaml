@@ -1,0 +1,24 @@
+# Update this path to point to your trained ControlNet-TSDiff checkpoint
+ckpt: experiments/tsdiff_with_control/tsdiff_tft_20260110_005124_control100_quantiles_[0.1,0.25,0.5,0.75,0.9]_tft/electricity_nips/forecasting/lightning_logs/version_0/checkpoints/electricity_nips-2nd_best_epoch549_crps0.0541.ckpt
+context_length: 336
+dataset: electricity_nips
+device: cuda:1
+diffusion_config: diffusion_small_config
+freq: H
+init_skip: false
+lr: 1.e-3
+prediction_length: 24
+scaling_type: mean
+normalization: mean
+use_features: false
+use_lags: true
+setup: forecasting
+sampler_params:
+  guidance: quantile
+  scale: 4
+use_control_net: true
+control_net_model_type: tft
+control_quantiles: [0.1,0.25,0.5,0.75,0.9]
+control_net_checkpoint_base: /home/shadi-omari/cn-tsdiff/experiments/control_models/tft_20260110_010102_[0.1,0.25,0.5,0.75,0.9]_100epochs
+real_samples_path: ""
+contexts_path: ""

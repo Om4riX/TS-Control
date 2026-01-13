@@ -1,0 +1,32 @@
+model: unconditional
+diffusion_config: diffusion_small_config
+normalization: mean
+use_features: false
+use_lags: true
+dataset: traffic_nips
+freq: H
+context_length: 336
+prediction_length: 24
+lr: 1.e-3
+init_skip: true
+gradient_clip_val: 0.5
+max_epochs: 1000
+num_batches_per_epoch: 128
+batch_size: 64
+num_samples: 4
+sampler: ddpm
+sampler_params:
+  guidance: quantile
+  scale: 4
+use_validation_set: true
+eval_every: 50
+num_inference_runs: 1
+device: cuda:5
+run_midpoint_inference: false
+num_checkpoints: 3
+setup: forecasting
+use_control_net: true
+control_net_model_type: tft
+control_quantiles: [0.1,0.5,0.9]
+ckpt: experiments/tsdiff_baseline/tsdiff_20260105_183125_recent/traffic_nips/forecasting/lightning_logs/version_0/checkpoints/traffic_nips-1st_best_epoch899_crps0.1210.ckpt
+control_net_checkpoint_base: experiments/control_models/tft_20260111_132412_[0.1,0.25,0.5,0.75,0.9]_20epochs

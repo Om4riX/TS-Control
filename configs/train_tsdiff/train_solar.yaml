@@ -1,0 +1,27 @@
+model: unconditional
+diffusion_config: diffusion_small_config
+normalization: mean
+use_features: false
+use_lags: true
+dataset: solar_nips
+freq: H
+context_length: 336
+prediction_length: 24
+lr: 0.001
+init_skip: false
+gradient_clip_val: 0.5
+max_epochs: 1000
+num_batches_per_epoch: 128
+batch_size: 64
+num_samples: 16
+sampler: ddpm
+sampler_params:
+  guidance: quantile
+  scale: 8
+use_validation_set: true
+eval_every: 50
+num_inference_runs: 1
+device: cuda:4
+run_midpoint_inference: false
+num_checkpoints: 1
+setup: forecasting

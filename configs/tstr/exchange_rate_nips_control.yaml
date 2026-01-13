@@ -1,0 +1,24 @@
+# Update this path to point to your trained ControlNet-TSDiff checkpoint
+ckpt: experiments/tsdiff_with_control/tsdiff_tft_20260107_171330_control15_quantiles_[0.1,0.5,0.9]_tft/exchange_rate_nips/forecasting/lightning_logs/version_0/checkpoints_midpoint/exchange_rate_nips-2nd_best_epoch499_crps0.0108.ckpt
+context_length: 360
+dataset: exchange_rate_nips
+device: cuda:1
+diffusion_config: diffusion_small_config
+freq: B
+init_skip: true
+lr: 1.e-3
+prediction_length: 30
+scaling_type: mean
+normalization: mean
+use_features: false
+use_lags: true
+setup: forecasting
+sampler_params:
+  guidance: quantile
+  scale: 8
+use_control_net: true
+control_net_model_type: tft
+control_quantiles: [0.1,0.5,0.9]
+control_net_checkpoint_base: /home/shadi-omari/cn-tsdiff/experiments/control_models/tft_20260107_162848_[0.1,0.5,0.9]_15epochs
+real_samples_path: ""
+contexts_path: ""

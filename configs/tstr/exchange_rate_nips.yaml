@@ -1,0 +1,21 @@
+# Update this path to point to your trained TSDiff checkpoint
+ckpt: experiments/tsdiff_baseline/tsdiff_20260105_183125_recent/exchange_rate_nips/forecasting/lightning_logs/version_0/checkpoints/exchange_rate_nips-1st_best_epoch899_crps0.0139.ckpt
+context_length: 360
+dataset: exchange_rate_nips
+device: cuda:1
+diffusion_config: diffusion_small_config
+freq: B
+init_skip: true
+lr: 1.e-3
+prediction_length: 30
+scaling_type: mean
+normalization: mean
+use_features: false
+use_lags: true
+setup: forecasting
+sampler_params:
+  guidance: quantile
+  scale: 8
+real_samples_path: "results/tstr_control_20260111_214915_3/exchange_rate_nips/tstr_log-0/real_samples.npy"
+contexts_path: "results/tstr_control_20260111_214915_3/exchange_rate_nips/tstr_log-0/contexts.pkl"
+

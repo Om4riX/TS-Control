@@ -1,0 +1,24 @@
+# Update this path to point to your trained ControlNet-TSDiff checkpoint
+ckpt: experiments/tsdiff_with_control/tsdiff_deepar_20260108_111109_control100_quantiles_[0.5]_deepar/m4_hourly/forecasting/lightning_logs/version_0/checkpoints_final/m4_hourly-2nd_best_epoch849_crps0.0203.ckpt
+context_length: 312
+dataset: m4_hourly
+device: cuda:0
+diffusion_config: diffusion_small_config
+freq: H
+init_skip: false
+lr: 1.e-3
+prediction_length: 48
+scaling_type: mean
+normalization: mean
+use_features: false
+use_lags: false
+setup: forecasting
+sampler_params:
+  guidance: quantile
+  scale: 2
+use_control_net: true
+control_net_model_type: deepar
+control_quantiles: [0.5]
+control_net_checkpoint_base: /home/shadi-omari/cn-tsdiff/experiments/control_models/deepar_20260107_162457_100epochs
+real_samples_path: ""
+contexts_path: ""
